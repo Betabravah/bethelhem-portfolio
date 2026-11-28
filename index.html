@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bethelhem Yemane Mamo, software engineer and data scientist</title>
+<meta name="description" content="Bethelhem Yemane Mamo is a software engineer and data scientist in New York. Full-stack systems, LLM tooling, and research on bias in machine translation and AI agents.">
+<meta name="theme-color" content="#15122E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Noto+Serif+Ethiopic:wght@500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip" href="#about">Skip to content</a>
+<canvas id="fluid" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <a class="nav-name" href="#top">Bethelhem Yemane Mamo</a>
+  <nav aria-label="Sections">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#research">Research</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#achievements">Achievements</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<section class="hero" aria-label="Introduction">
+  <div class="hero-text">
+    <div class="hero-names">
+      <h1><span>Bethelhem</span><span>Yemane</span><span>Mamo</span></h1>
+      <p class="geez" lang="am" aria-hidden="true"><span>ቤተልሔም</span> <span>የማነ</span> <span>ማሞ</span></p>
+    </div>
+    <p class="hero-lede">Software engineer and data scientist in New York. I build full-stack systems, and I study how AI treats the people it is used on.</p>
+    <p class="hero-actions">
+      <a class="btn btn-solid" href="mailto:bethelhem.ym@gmail.com">Email me</a>
+      <a class="btn" href="#research">Read my research</a>
+    </p>
+  </div>
+  <p class="hero-hint" aria-hidden="true">Move your cursor, or scroll, to stir the ink</p>
+</section>
+
+<div class="stage"><section class="sheet" id="about">
+  <h2>About</h2>
+  <div class="about-grid">
+    <div class="prose">
+      <p>I'm studying for an MS in Data Science at Fordham University, where I research whether corrupted inputs, such as poisoned data and prompt injection, can push LLM hiring agents to discriminate.</p>
+      <p>Before that I shipped LLM-based compliance tooling for a London firm, ran the backend of a matchmaking platform as its CTO, and co-authored two papers on gender bias in machine translation for Amharic, Afaan Oromo and Tigrinya.</p>
+      <p>I learned to code in Addis Ababa and trained with Africa to Silicon Valley (A2SV). I later led its community education, and organized a hackathon that drew 4,900+ students from 48 countries.</p>
+    </div>
+    <div class="edu">
+      <h3>Education</h3>
+      <article class="edu-item">
+        <p class="edu-when">2026 to 2028, expected</p>
+        <h4>Fordham University</h4>
+        <p>MS in Data Science, New York.</p>
+        <p class="fine">Data Mining, Algorithms for Data Science, Mathematics for Data Science, Machine Learning for Finance.</p>
+      </article>
+      <article class="edu-item">
+        <p class="edu-when">2021 to 2025</p>
+        <h4>Addis Ababa University</h4>
+        <p>BSc in Software Engineering, Addis Ababa. CGPA 3.76 / 4.0, High Honors.</p>
+        <p class="fine">Data Structures and Algorithms, Operating Systems, Computer Graphics, Mobile and Web Application Development, Relational Databases, Machine Learning.</p>
+      </article>
+    </div>
+  </div>
+</section></div>
+
+<div class="stage"><section class="sheet" id="experience">
+  <h2>Experience</h2>
+  <div class="deck-controls">
+    <button type="button" class="round" data-deck="prev" aria-label="Newer role">&larr;</button>
+    <p class="deck-count" aria-live="polite"></p>
+    <button type="button" class="round" data-deck="next" aria-label="Older role">&rarr;</button>
+  </div>
+  <div class="deck" tabindex="0" aria-label="Roles, newest first. Scroll sideways or use the arrow keys.">
+    <article class="role">
+      <p class="role-when">Aug 2026 to now, New York</p>
+      <h3>Graduate Research Assistant</h3>
+      <p class="role-org">Fordham University, Trustworthy AI with Prof. Zakirul Alam Bhuiyan</p>
+      <ul>
+        <li>Built a Python framework that runs 4,000-episode experiments on LLM tool-calling agents with multithreaded execution.</li>
+        <li>Study whether data poisoning and prompt injection upstream make LLM hiring agents discriminate.</li>
+        <li>Validated the statistics pipeline by recovering an injected 0.25 bias gap with 95% confidence intervals.</li>
+        <li>Reviewed 18 papers on poisoning, injection and hiring bias, and identified 3 research gaps.</li>
+      </ul>
+      <p class="role-tech">Python, pandas, LLM agents, tool calling</p>
+    </article>
+    <article class="role">
+      <p class="role-when">Nov 2025 to Jul 2026, London</p>
+      <h3>Full Stack Developer</h3>
+      <p class="role-org">Williams Stanley &amp; Co (Get Otii)</p>
+      <ul>
+        <li>Built a React and FastAPI GenAI workflow that extracts answers to 65+ compliance questions across 4 policy categories from PDF and Word files.</li>
+        <li>Added LLM classification, structured outputs, confidence scoring and a human review step.</li>
+        <li>Kept extraction reliable across 3 AI providers with output validation, truncation detection and provider fallback.</li>
+        <li>Cut API response times 25% across 45+ REST endpoints through PostgreSQL query optimization and indexing.</li>
+        <li>Resolved 25+ production bugs, ran code reviews and wrote feature testing guides.</li>
+      </ul>
+      <p class="role-tech">React, Vite, FastAPI, PostgreSQL, pgvector, Keycloak, Docker Compose</p>
+    </article>
+    <article class="role">
+      <p class="role-when">Aug 2024 to Apr 2026, Berkeley</p>
+      <h3>Research Assistant</h3>
+      <p class="role-org">UC Berkeley, with Hellina Hailu Nigatu</p>
+      <ul>
+        <li>Wrote Python pipelines that clean, normalize and deduplicate 1M+ tokens across 4 machine translation corpora.</li>
+        <li>Ran cross-corpus duplication analysis with sentence hashing and benchmarked datasets from 15+ MT studies. Under 20% of the names in them were women's.</li>
+        <li>Built Yeswa-Stories, a 1,300-sentence three-way parallel benchmark in Amharic, Afaan Oromo and Tigrinya, published on Hugging Face.</li>
+        <li>Co-authored papers at ACL Findings 2026 and GITT 2026.</li>
+      </ul>
+      <p class="role-tech">Python, NLP, machine translation, Hugging Face</p>
+    </article>
+    <article class="role">
+      <p class="role-when">Jun 2024 to Nov 2025, Toronto</p>
+      <h3>CTO and Lead Backend Engineer</h3>
+      <p class="role-org">Guardian Muslim Marriage</p>
+      <ul>
+        <li>Led 6 developers building a NestJS backend with Clean Architecture and REST APIs.</li>
+        <li>Held 99.9% uptime through 3x traffic surges with AWS Elastic Load Balancing, Auto Scaling Groups and monitoring.</li>
+        <li>Cut database query times 30% with Redis caching and better access patterns.</li>
+        <li>Set up Grafana, Prometheus and Node Exporter, reducing downtime 30%.</li>
+        <li>Added Google and Facebook OAuth 2.0 sign-in, raising sign-ups 15%, and cut deployment time 40% with GitHub Actions CI/CD to EC2.</li>
+      </ul>
+      <p class="role-tech">NestJS, Next.js, Redis, AWS, Grafana, Prometheus, GitHub Actions</p>
+    </article>
+    <article class="role">
+      <p class="role-when">Apr 2024 to Oct 2024</p>
+      <h3>Lead Hackathon Organizer</h3>
+      <p class="role-org">A2SV AI for Impact Hackathon 2024</p>
+      <ul>
+        <li>Drew 4,900+ applicants from 1,000+ universities and high schools in 48 countries, forming 1,118 teams with 690+ AI project ideas.</li>
+        <li>Ran the quarterfinals through the finale: 32 semifinalist teams from 15 countries, 8 finalists from 7 nations.</li>
+        <li>Coordinated 86 mentors and advisors from Google, Meta, LinkedIn, TikTok and Huawei, and led 50+ coordinators.</li>
+        <li>Delivered 10+ workshops on AI, Git and UI/UX, and secured and managed a $30K prize pool.</li>
+      </ul>
+      <p class="role-tech">Leadership, program design, workshops</p>
+    </article>
+    <article class="role">
+      <p class="role-when">Jan 2024 to Oct 2024, Addis Ababa</p>
+      <h3>Head of Community Education</h3>
+      <p class="role-org">Africa to Silicon Valley (A2SV)</p>
+      <ul>
+        <li>Moderated 5 classes across 3 divisions, and designed algorithms lectures, "How to Approach" sessions and weekly contests for 250+ students.</li>
+        <li>Mentored students from 10+ African countries, including 5 women new to software development.</li>
+        <li>Grew community engagement 40% across 3+ channels.</li>
+      </ul>
+      <p class="role-tech">Data structures and algorithms, teaching, mentoring</p>
+    </article>
+    <article class="role">
+      <p class="role-when">Dec 2023 to Jul 2024, Addis Ababa</p>
+      <h3>Full Stack Developer</h3>
+      <p class="role-org">Addis Ababa University Projects Office</p>
+      <ul>
+        <li>Built an integrated management information system with AngularJS and .NET.</li>
+        <li>Diagnosed and resolved 15+ issues a week across frontend and backend.</li>
+        <li>Wrote testing documentation adopted by 10+ developers, improving testing efficiency 30%.</li>
+        <li>Ran security assessments with OWASP ZAP and biweekly QA cycles, cutting bugs 20%.</li>
+      </ul>
+      <p class="role-tech">AngularJS, .NET, OWASP ZAP</p>
+    </article>
+    <article class="role">
+      <p class="role-when">Jul 2023 to Sep 2023, Addis Ababa</p>
+      <h3>Mobile Developer</h3>
+      <p class="role-org">Eskalate</p>
+      <ul>
+        <li>Built a blog app with 4 colleagues in Flutter using Clean Architecture, test-driven development and Bloc.</li>
+        <li>Cut bug incidence 30% through code reviews and shared practices.</li>
+      </ul>
+      <p class="role-tech">Flutter, Dart, Bloc</p>
+    </article>
+    <article class="role">
+      <p class="role-when">Sep 2022 to May 2023, Addis Ababa</p>
+      <h3>Machine Learning Engineer, then Frontend Intern</h3>
+      <p class="role-org">iCog Labs</p>
+      <ul>
+        <li>Trained a rating prediction model on 80,778 records with scikit-learn and TensorFlow, lowering mean absolute error from 0.98 to 0.82.</li>
+        <li>Built a preprocessing pipeline about 40% faster than manual loops, with 8 custom age bins for demographic trends.</li>
+        <li>Shipped frontend projects in JavaScript and React with 10 fellow interns.</li>
+      </ul>
+      <p class="role-tech">scikit-learn, TensorFlow, pandas, React</p>
+    </article>
+  </div>
+  <div class="deck-rail" role="group" aria-label="Jump to a role"></div>
+</section></div>
+
+<div class="stage"><section class="sheet" id="research">
+  <h2>Research</h2>
+  <p class="sheet-lede">Machine translation systems learn from whatever text exists. For Amharic, Afaan Oromo and Tigrinya, I looked at who that text is about.</p>
+  <div class="papers">
+    <article class="paper">
+      <p class="paper-venue">ACL Findings 2026</p>
+      <h3>Evaluating Machine Translation Datasets for Low-Web Data Languages: A Gendered Lens</h3>
+      <p>An audit of the datasets behind machine translation for three Ethiopian languages, using named entity recognition, topic modeling, masked language modeling and qualitative analysis. Women's names made up under 20% of the names found.</p>
+      <p><a class="link" href="https://aclanthology.org/2026.findings-acl.330/" target="_blank" rel="noopener">Read the paper in the ACL Anthology</a></p>
+    </article>
+    <article class="paper">
+      <p class="paper-venue">GITT 2026</p>
+      <h3>Yeswa-Stories: A Three-Way Parallel Dataset of Female African Figures</h3>
+      <p>1,300 aligned sentences in Amharic, Afaan Oromo and Tigrinya about African women. NLLB and Google Translate both score well below their results on news and Wikipedia text.</p>
+      <p><a class="link" href="https://openpress.tilburguniversity.edu/system/actioncallout/f/f/2/ff291301-8f23-42f9-936d-e6176a30d181/attachment/0026f090e0342d98024b2a280fb42734.pdf#page=93" target="_blank" rel="noopener">Read the paper in the GITT proceedings</a></p>
+    </article>
+  </div>
+  <p class="fine"><a class="link" href="https://scholar.google.com/citations?hl=en&user=oICm2TcAAAAJ" target="_blank" rel="noopener">Google Scholar profile</a></p>
+</section></div>
+
+<div class="stage"><section class="sheet" id="projects">
+  <h2>Projects</h2>
+  <p class="sheet-lede">Double-click a card to turn it over for the details.</p>
+  <div class="projects">
+
+    <article tabindex="0" class="proj proj-wide" data-hue="saffron">
+      <div class="proj-inner">
+        <div class="face front">
+          <h3>NYC 311 Analyst Agent</h3>
+          <p>A text-to-SQL agent that answers questions about 2 million NYC 311 service requests, with a benchmark that checks whether it beats one well-written prompt.</p>
+          <p class="tech">Python, DuckDB, dbt, MCP, sqlglot, LLM agents</p>
+        </div>
+        <div class="face back">
+          <ul>
+            <li>A dbt star schema on DuckDB with 42 data tests, served to the agent through an MCP server with four tools.</li>
+            <li>The agent is a plain tool-calling loop in under 200 lines, with no framework.</li>
+            <li>Three guardrails: SELECT-only SQL parsing, a read-only connection, and human approval for risky joins.</li>
+            <li>On 104 questions the agent scored 98.1%. One prompt with the schema and a glossary scored 100% on about a third of the tokens, and the write-up says so.</li>
+          </ul>
+          <p><a class="link" href="https://github.com/Betabravah/nyc311-analyst-agent" target="_blank" rel="noopener">NYC 311 Analyst Agent on GitHub</a></p>
+        </div>
+      </div>
+    </article>
+
+    <article tabindex="0" class="proj" data-hue="saffron">
+      <div class="proj-inner">
+        <div class="face front">
+          <h3>Gebeta <span lang="am">ገበታ</span></h3>
+          <p>A mobile app that recommends food to suit each person's nutrition needs.</p>
+          <p class="tech">Flutter, BLoC, recommender systems</p>
+        </div>
+        <div class="face back">
+          <ul>
+            <li>Hybrid collaborative and content-based recommender, 20% more accurate.</li>
+            <li>Clean Architecture and test-driven development cut UI bugs 30%.</li>
+          </ul>
+          <p><a class="link" href="https://github.com/Betabravah/food-recommendation" target="_blank" rel="noopener">Gebeta on GitHub</a></p>
+        </div>
+      </div>
+    </article>
+
+    <article tabindex="0" class="proj" data-hue="violet">
+      <div class="proj-inner">
+        <div class="face front">
+          <h3>Movie rating prediction</h3>
+          <p>Predicts how a person will rate a film from their age, gender and occupation.</p>
+          <p class="tech">scikit-learn, TensorFlow, pandas</p>
+        </div>
+        <div class="face back">
+          <ul>
+            <li>Trained on 80,778 records.</li>
+            <li>Mean absolute error down from 0.98 to 0.82.</li>
+          </ul>
+          <p><a class="link" href="https://github.com/Betabravah/Recommendation" target="_blank" rel="noopener">The notebook on GitHub</a></p>
+        </div>
+      </div>
+    </article>
+
+    <article tabindex="0" class="proj proj-wide" data-hue="rose">
+      <div class="proj-inner">
+        <div class="face front">
+          <h3>BloodLink</h3>
+          <p>A blood-demand platform for hospitals, blood banks and donors, with a model that forecasts demand a week ahead.</p>
+          <p class="tech">React, Next.js, Flutter, FastAPI, LSTM</p>
+        </div>
+        <div class="face back">
+          <ul>
+            <li>80+ REST endpoints, 3 web portals and 10+ mobile features.</li>
+            <li>LSTM 7-day forecast, training data grown from 1.7K to 19K+ samples, deployed on Hugging Face.</li>
+            <li>25+ reusable TypeScript components. Page load down 40%, Lighthouse scores 90+.</li>
+          </ul>
+          <p><a class="link" href="https://github.com/orgs/Bloodlink-Project" target="_blank" rel="noopener">BloodLink on GitHub</a></p>
+        </div>
+      </div>
+    </article>
+
+    <article tabindex="0" class="proj proj-wide" data-hue="teal">
+      <div class="proj-inner">
+        <div class="face front">
+          <h3>Yeswa-Stories</h3>
+          <p>A benchmark for gender bias in machine translation across three Ethiopian languages.</p>
+          <p class="tech">Python, NLP, Hugging Face</p>
+        </div>
+        <div class="face back">
+          <ul>
+            <li>1,300 sentences, aligned three ways.</li>
+            <li>Pipelines processed 1M+ tokens across 4 corpora.</li>
+            <li>Published at GITT 2026.</li>
+          </ul>
+          <p><a class="link" href="#research">See the papers</a></p>
+        </div>
+      </div>
+    </article>
+
+    <article tabindex="0" class="proj" data-hue="teal">
+      <div class="proj-inner">
+        <div class="face front">
+          <h3>RidePal</h3>
+          <p>A Telegram bot that matches riders with drivers.</p>
+          <p class="tech">Python, SQLite, Telegram Bot API</p>
+        </div>
+        <div class="face back">
+          <ul>
+            <li>Driver alerts for new ride requests.</li>
+            <li>Ratings and receipts after each trip.</li>
+          </ul>
+          <p><a class="link" href="https://github.com/Betabravah/RidePal" target="_blank" rel="noopener">RidePal on GitHub</a></p>
+        </div>
+      </div>
+    </article>
+
+    <article tabindex="0" class="proj" data-hue="rose">
+      <div class="proj-inner">
+        <div class="face front">
+          <h3>Harmony Hub</h3>
+          <p>A music app with sign-in and playlists, designed in Figma first.</p>
+          <p class="tech">Flutter, Dart, Figma</p>
+        </div>
+        <div class="face back">
+          <ul>
+            <li>Clean Architecture throughout.</li>
+            <li>Built test-first.</li>
+          </ul>
+          <p><a class="link" href="https://github.com/Betabravah/Harmony-Hub" target="_blank" rel="noopener">Harmony Hub on GitHub</a></p>
+        </div>
+      </div>
+    </article>
+
+    <article tabindex="0" class="proj" data-hue="saffron">
+      <div class="proj-inner">
+        <div class="face front">
+          <h3>Amharic news classification</h3>
+          <p>A classifier for Amharic news articles, served through a REST API with a client. I contributed to the team project.</p>
+          <p class="tech">Python, Flask, NLP</p>
+        </div>
+        <div class="face back">
+          <ul>
+            <li>Flask API that labels an article's category.</li>
+            <li>A client app for trying it.</li>
+          </ul>
+          <p><a class="link" href="https://github.com/AnaniyaT/am-news-classification" target="_blank" rel="noopener">The repository on GitHub</a></p>
+        </div>
+      </div>
+    </article>
+
+    <article tabindex="0" class="proj" data-hue="teal">
+      <div class="proj-inner">
+        <div class="face front">
+          <h3>Book Club</h3>
+          <p>A book club app with an Express.js API behind it. A team project.</p>
+          <p class="tech">Express.js, TypeORM, Flutter</p>
+        </div>
+        <div class="face back">
+          <ul>
+            <li>API latency down 15%, query times down 20%.</li>
+            <li>Domain-Driven Design.</li>
+          </ul>
+          <p><a class="link" href="https://github.com/meraf00/book-club-flutter" target="_blank" rel="noopener">Book Club on GitHub</a></p>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section></div>
+
+<div class="stage"><section class="sheet" id="skills">
+  <h2>Skills</h2>
+  <p class="sheet-lede skills-hint">Drag them, throw them, or pick a group.</p>
+  <div class="legend" role="group" aria-label="Skill groups">
+    <button type="button" data-cat="lang">Languages</button>
+    <button type="button" data-cat="fw">Frameworks</button>
+    <button type="button" data-cat="ml">Data and ML</button>
+    <button type="button" data-cat="db">Data stores</button>
+    <button type="button" data-cat="ops">Cloud and DevOps</button>
+    <button type="button" data-cat="cs">Fundamentals</button>
+  </div>
+  <ul class="skills">
+    <li data-cat="lang">Python</li><li data-cat="lang">Java</li><li data-cat="lang">JavaScript</li><li data-cat="lang">TypeScript</li><li data-cat="lang">SQL</li><li data-cat="lang">Dart</li><li data-cat="lang">C#</li><li data-cat="lang">C++</li>
+    <li data-cat="fw">FastAPI</li><li data-cat="fw">Flask</li><li data-cat="fw">Django</li><li data-cat="fw">Express.js</li><li data-cat="fw">NestJS</li><li data-cat="fw">Next.js</li><li data-cat="fw">React</li><li data-cat="fw">Angular</li><li data-cat="fw">.NET</li><li data-cat="fw">Flutter</li><li data-cat="fw">Tailwind CSS</li>
+    <li data-cat="ml">PyTorch</li><li data-cat="ml">TensorFlow</li><li data-cat="ml">scikit-learn</li><li data-cat="ml">pandas</li><li data-cat="ml">NumPy</li><li data-cat="ml">NLP</li><li data-cat="ml">Machine translation</li><li data-cat="ml">LLM agents</li><li data-cat="ml">Prompt engineering</li><li data-cat="ml">LSTM</li><li data-cat="ml">Recommender systems</li><li data-cat="ml">Statistical testing</li><li data-cat="ml">Hugging Face</li>
+    <li data-cat="db">PostgreSQL</li><li data-cat="db">pgvector</li><li data-cat="db">MySQL</li><li data-cat="db">Redis</li><li data-cat="db">MongoDB</li><li data-cat="db">SQLite</li>
+    <li data-cat="ops">AWS</li><li data-cat="ops">Docker</li><li data-cat="ops">Linux</li><li data-cat="ops">CI/CD</li><li data-cat="ops">Grafana</li><li data-cat="ops">Prometheus</li><li data-cat="ops">Keycloak</li><li data-cat="ops">OAuth 2.0</li><li data-cat="ops">Git</li>
+    <li data-cat="cs">Algorithms</li><li data-cat="cs">OOP</li><li data-cat="cs">Design patterns</li><li data-cat="cs">Distributed systems</li><li data-cat="cs">REST APIs</li><li data-cat="cs">Microservices</li><li data-cat="cs">Testing</li><li data-cat="cs">Code review</li>
+  </ul>
+</section></div>
+
+<div class="stage"><section class="sheet" id="achievements">
+  <h2>Achievements</h2>
+  <dl class="wins">
+    <div><dt>2 papers</dt><dd>Co-authored research on gender bias in machine translation, published at ACL Findings 2026 and GITT 2026.</dd></div>
+    <div><dt>Top 1.1%</dt><dd>On LeetCode, among 5M+ users, with 650+ problems solved.</dd></div>
+    <div><dt>4,900+</dt><dd>Students from 48 countries in the A2SV AI for Impact Hackathon, which I led as organizer.</dd></div>
+    <div><dt>Top 0.1%</dt><dd>Of 450,000+ students in Ethiopia's 2021 national secondary exam. Awarded a Certificate of Excellence.</dd></div>
+    <div><dt>High Honors</dt><dd>Graduated from Addis Ababa University with a BSc in Software Engineering.</dd></div>
+  </dl>
+</section></div>
+
+<div class="stage"><section class="sheet sheet-contact" id="contact">
+  <h2>Say hello</h2>
+  <p class="sheet-lede">I'm looking for internships for summer 2027 in software engineering, machine learning and data science.</p>
+  <p class="contact-mail"><a href="mailto:bethelhem.ym@gmail.com">bethelhem.ym@gmail.com</a></p>
+  <ul class="contact-links">
+    <li><a class="link" href="https://linkedin.com/in/betabravah" target="_blank" rel="noopener">LinkedIn</a></li>
+    <li><a class="link" href="https://github.com/betabravah" target="_blank" rel="noopener">GitHub</a></li>
+    <li><a class="link" href="https://scholar.google.com/citations?hl=en&user=oICm2TcAAAAJ" target="_blank" rel="noopener">Google Scholar</a></li>
+  </ul>
+  <p class="fine">New York, NY</p>
+</section></div>
+
+</main>
+
+<script src="js/fluid.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

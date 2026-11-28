@@ -175,7 +175,7 @@ main { overflow-x: clip; }
 
 /* research */
 .papers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-bottom: 1.75rem; }
-.paper-soon { background: none; border-style: dashed; border-top: 5px dashed var(--saffron); }
+.paper.paper-soon { background: none; border-style: dashed; border-top: 5px dashed var(--saffron); }
 .paper { padding: clamp(1.25rem, 3vw, 2rem); border-radius: 1.25rem; background: var(--ink-2); border: 1px solid var(--line); border-top: 5px solid var(--teal); }
 .paper:nth-child(2) { border-top-color: var(--rose); }
 .paper-venue { font-weight: 700; color: var(--saffron); }
@@ -188,7 +188,7 @@ main { overflow-x: clip; }
   margin: 0 calc(var(--pad) * -1); padding: .75rem var(--pad) 1.5rem;
   scrollbar-width: thin; scrollbar-color: var(--ink-3) transparent; outline-offset: -4px;
 }
-.proj { perspective: 1100px; --hue: var(--teal); flex: 0 0 min(21rem, 78vw); border-radius: 1.25rem; }
+.proj { perspective: 1100px; --hue: var(--teal); flex: 0 0 min(21rem, 78vw); border-radius: 1.25rem; cursor: pointer; }
 .proj[data-hue="rose"] { --hue: var(--rose); }
 .proj[data-hue="saffron"] { --hue: var(--saffron); }
 .proj[data-hue="violet"] { --hue: var(--violet); }
@@ -198,8 +198,7 @@ main { overflow-x: clip; }
   transform: rotateX(var(--rx, 0deg)) rotateY(calc(var(--ry, 0deg) + var(--flip, 0deg)));
   transition: transform .8s cubic-bezier(.2, .8, .2, 1);
 }
-.proj.flipped, .proj:focus-within { --flip: 180deg; }
-@media (hover: hover) { .proj:hover { --flip: 180deg; } }
+.proj.flipped { --flip: 180deg; }
 .face {
   grid-area: 1 / 1; display: flex; flex-direction: column; gap: .8rem; min-height: 17rem;
   padding: 1.5rem; border-radius: 1.25rem; border: 1px solid var(--line);

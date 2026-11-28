@@ -115,39 +115,51 @@
     update();
   })();
 
-  /* ---------- projects: a row that drifts sideways; cards turn over on hover ---------- */
+  /* ---------- projects: an endless row that drifts sideways; click a card to turn it over ---------- */
   (function () {
     var row = document.querySelector('.projects');
     if (!row) return;
-    /* touch screens have no hover, so a tap turns the card */
-    $$('.proj', row).forEach(function (p) {
-      p.addEventListener('click', function (e) {
-        if (matchMedia('(hover: hover)').matches || e.target.closest('a')) return;
-        p.classList.toggle('flipped');
+    var originals = $$('.proj', row), clones = [];
+    /* a second copy of the cards lets the row wrap around without a jump */
+    if (!reduce) {
+      originals.forEach(function (p) {
+        var c = p.cloneNode(true);
+        c.setAttribute('aria-hidden', 'true'); c.removeAttribute('tabindex');
+        $$('a', c).forEach(function (l) { l.tabIndex = -1; });
+        row.appendChild(c); clones.push(c);
+      });
+    }
+    var all = originals.concat(clones);
+    function anyOpen() { return all.some(function (p) { return p.classList.contains('flipped'); }); }
+    all.forEach(function (p) {
+      var back = p.querySelector('.back');
+      back.setAttribute('inert', '');
+      function flip() {
+        var to = !p.classList.contains('flipped');
+        p.classList.toggle('flipped', to);
+        if (to) back.removeAttribute('inert'); else back.setAttribute('inert', '');
+        if (!to) kick();
+      }
+      p.addEventListener('click', function (e) { if (!e.target.closest('a')) flip(); });
+      p.addEventListener('keydown', function (e) {
+        if (e.target === p && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); flip(); }
       });
     });
     if (reduce) return;
-    var auto = true, paused = false, visible = false, dir = 1, pos = 0, running = false, SPEED = 0.6;
-    function stop() { auto = false; }
-    row.addEventListener('wheel', stop, { passive: true });
-    row.addEventListener('touchstart', stop, { passive: true });
-    row.addEventListener('pointerdown', stop);
-    row.addEventListener('keydown', stop);
-    row.addEventListener('pointerenter', function () { paused = true; });
-    row.addEventListener('pointerleave', function () { paused = false; pos = row.scrollLeft; kick(); });
-    row.addEventListener('focusin', function () { paused = true; });
-    row.addEventListener('focusout', function () { paused = false; pos = row.scrollLeft; kick(); });
+    /* the row keeps moving until a card is open, and starts again once every card is closed */
+    var visible = false, running = false, pos = 0, last = -1, SPEED = 0.6;
     function tick() {
-      if (!auto || paused || !visible) { running = false; return; }
-      var max = row.scrollWidth - row.clientWidth;
-      pos += SPEED * dir;
-      if (pos >= max) { pos = max; dir = -1; } else if (pos <= 0) { pos = 0; dir = 1; }
-      row.scrollLeft = pos;
+      if (!visible || anyOpen()) { running = false; return; }
+      if (Math.abs(row.scrollLeft - last) > 2) pos = row.scrollLeft;   /* someone scrolled by hand */
+      var loop = clones[0].offsetLeft - originals[0].offsetLeft;
+      pos += SPEED;
+      if (pos >= loop) pos -= loop;
+      row.scrollLeft = pos; last = row.scrollLeft;
       requestAnimationFrame(tick);
     }
-    function kick() { if (!running && auto && !paused && visible) { running = true; requestAnimationFrame(tick); } }
+    function kick() { if (!running && visible && !anyOpen()) { running = true; last = row.scrollLeft; pos = last; requestAnimationFrame(tick); } }
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (en) { visible = en[0].isIntersecting; pos = row.scrollLeft; kick(); }, { threshold: 0.2 }).observe(row);
+      new IntersectionObserver(function (en) { visible = en[0].isIntersecting; kick(); }, { threshold: 0.2 }).observe(row);
     } else { visible = true; kick(); }
   })();
 

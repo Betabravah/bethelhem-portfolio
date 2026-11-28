@@ -126,9 +126,13 @@ main { overflow-x: clip; }
 .link { text-decoration: underline; text-decoration-color: var(--saffron); text-decoration-thickness: 2px; text-underline-offset: .22em; }
 .link:hover { color: var(--saffron); }
 
+/* a sheet set as a centred card */
+.stage-narrow { padding: 0 clamp(.75rem, 3vw, 2rem); }
+.sheet-card { max-width: 72rem; margin: 0 auto; padding: clamp(1.5rem, 5vw, 4.5rem); border-width: 1px; border-radius: 2rem; }
+
 /* about */
 .about-grid { display: grid; grid-template-columns: minmax(0, .8fr) 1.15fr 1fr; gap: clamp(2rem, 4vw, 4.5rem); align-items: start; }
-.portrait { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; border-radius: 1.25rem; border: 1px solid var(--line); }
+.portrait { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 50%; border-radius: 1.25rem; border: 1px solid var(--line); }
 .prose p { font-size: 1.2rem; line-height: 1.5; max-width: 34rem; }
 .prose p + p { margin-top: 1.1em; }
 .edu h3 { margin-bottom: 1.2rem; }
@@ -170,7 +174,8 @@ main { overflow-x: clip; }
 .deck-rail button[aria-pressed="true"] { background: var(--saffron); border-color: var(--saffron); color: var(--ink); font-weight: 600; }
 
 /* research */
-.papers { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 1.75rem; }
+.papers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-bottom: 1.75rem; }
+.paper-soon { background: none; border-style: dashed; border-top: 5px dashed var(--saffron); }
 .paper { padding: clamp(1.25rem, 3vw, 2rem); border-radius: 1.25rem; background: var(--ink-2); border: 1px solid var(--line); border-top: 5px solid var(--teal); }
 .paper:nth-child(2) { border-top-color: var(--rose); }
 .paper-venue { font-weight: 700; color: var(--saffron); }
@@ -178,21 +183,25 @@ main { overflow-x: clip; }
 .paper p + p { margin-top: 1rem; }
 
 /* projects */
-.projects { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
-.proj { perspective: 1100px; --hue: var(--teal); cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation; border-radius: 1.25rem; }
+.projects {
+  display: flex; gap: 1.25rem; align-items: stretch; overflow-x: auto; overflow-y: hidden;
+  margin: 0 calc(var(--pad) * -1); padding: .75rem var(--pad) 1.5rem;
+  scrollbar-width: thin; scrollbar-color: var(--ink-3) transparent; outline-offset: -4px;
+}
+.proj { perspective: 1100px; --hue: var(--teal); flex: 0 0 min(21rem, 78vw); border-radius: 1.25rem; }
 .proj[data-hue="rose"] { --hue: var(--rose); }
 .proj[data-hue="saffron"] { --hue: var(--saffron); }
 .proj[data-hue="violet"] { --hue: var(--violet); }
-.proj-wide { grid-column: span 2; }
+.proj-wide { flex-basis: min(30rem, 84vw); }
 .proj-inner {
   display: grid; height: 100%; transform-style: preserve-3d;
   transform: rotateX(var(--rx, 0deg)) rotateY(calc(var(--ry, 0deg) + var(--flip, 0deg)));
   transition: transform .8s cubic-bezier(.2, .8, .2, 1);
 }
-.proj.tilting .proj-inner { transition-duration: .12s; }
-.proj.flipped { --flip: 180deg; }
+.proj.flipped, .proj:focus-within { --flip: 180deg; }
+@media (hover: hover) { .proj:hover { --flip: 180deg; } }
 .face {
-  grid-area: 1 / 1; display: flex; flex-direction: column; gap: .8rem; min-height: 13.5rem;
+  grid-area: 1 / 1; display: flex; flex-direction: column; gap: .8rem; min-height: 17rem;
   padding: 1.5rem; border-radius: 1.25rem; border: 1px solid var(--line);
   -webkit-backface-visibility: hidden; backface-visibility: hidden;
 }
@@ -253,19 +262,17 @@ main { overflow-x: clip; }
 main { padding-bottom: 6rem; }
 
 @media (max-width: 1200px) {
-  .projects { grid-template-columns: repeat(3, 1fr); }
+  .papers { grid-template-columns: 1fr 1fr; }
   .about-grid { grid-template-columns: minmax(0, .7fr) 1.3fr; }
   .edu { grid-column: 1 / -1; }
 }
 @media (max-width: 900px) {
   .about-grid, .papers { grid-template-columns: 1fr; }
   .portrait { max-width: 20rem; }
-  .projects { grid-template-columns: 1fr 1fr; }
   .wins > div { grid-template-columns: 1fr; gap: .4rem; }
 }
 @media (max-width: 600px) {
-  .projects { grid-template-columns: 1fr; }
-  .proj-wide { grid-column: auto; }
+  .sheet-card { border-radius: 1.25rem; }
   .nav-name { display: none; }
   .hero-hint { display: none; }
   .hero-names { flex-direction: column-reverse; align-items: flex-start; gap: .9rem; }

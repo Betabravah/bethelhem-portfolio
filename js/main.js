@@ -115,42 +115,41 @@
     update();
   })();
 
-  /* ---------- projects: tilt toward the pointer, double-click to turn over ---------- */
-  $$('.proj').forEach(function (p) {
-    var back = p.querySelector('.back'), front = p.querySelector('.front');
-    back.setAttribute('inert', '');
-    p.setAttribute('aria-label', p.querySelector('h3').textContent + '. Double-click or press Enter to turn the card over.');
-    function flip() {
-      var to = !p.classList.contains('flipped');
-      p.classList.toggle('flipped', to);
-      p.style.setProperty('--rx', '0deg'); p.style.setProperty('--ry', '0deg');
-      if (to) { back.removeAttribute('inert'); front.setAttribute('inert', ''); }
-      else { front.removeAttribute('inert'); back.setAttribute('inert', ''); }
+  /* ---------- projects: a row that drifts sideways; cards turn over on hover ---------- */
+  (function () {
+    var row = document.querySelector('.projects');
+    if (!row) return;
+    /* touch screens have no hover, so a tap turns the card */
+    $$('.proj', row).forEach(function (p) {
+      p.addEventListener('click', function (e) {
+        if (matchMedia('(hover: hover)').matches || e.target.closest('a')) return;
+        p.classList.toggle('flipped');
+      });
+    });
+    if (reduce) return;
+    var auto = true, paused = false, visible = false, dir = 1, pos = 0, running = false, SPEED = 0.6;
+    function stop() { auto = false; }
+    row.addEventListener('wheel', stop, { passive: true });
+    row.addEventListener('touchstart', stop, { passive: true });
+    row.addEventListener('pointerdown', stop);
+    row.addEventListener('keydown', stop);
+    row.addEventListener('pointerenter', function () { paused = true; });
+    row.addEventListener('pointerleave', function () { paused = false; pos = row.scrollLeft; kick(); });
+    row.addEventListener('focusin', function () { paused = true; });
+    row.addEventListener('focusout', function () { paused = false; pos = row.scrollLeft; kick(); });
+    function tick() {
+      if (!auto || paused || !visible) { running = false; return; }
+      var max = row.scrollWidth - row.clientWidth;
+      pos += SPEED * dir;
+      if (pos >= max) { pos = max; dir = -1; } else if (pos <= 0) { pos = 0; dir = 1; }
+      row.scrollLeft = pos;
+      requestAnimationFrame(tick);
     }
-    p.addEventListener('dblclick', function (e) { if (!e.target.closest('a')) flip(); });
-    p.addEventListener('keydown', function (e) {
-      if (e.target === p && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); flip(); }
-    });
-    /* double-tap on touch screens, where dblclick is unreliable */
-    var lastTap = 0;
-    p.addEventListener('pointerup', function (e) {
-      if (e.pointerType === 'mouse' || e.target.closest('a')) return;
-      if (e.timeStamp - lastTap < 350) { lastTap = 0; flip(); } else lastTap = e.timeStamp;
-    });
-    if (reduce || !matchMedia('(hover: hover)').matches) return;
-    p.addEventListener('pointermove', function (e) {
-      var r = p.getBoundingClientRect();
-      var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-      var s = p.classList.contains('flipped') ? -1 : 1;
-      p.classList.add('tilting');
-      p.style.setProperty('--ry', (x * 14).toFixed(2) + 'deg');
-      p.style.setProperty('--rx', (-y * 12 * s).toFixed(2) + 'deg');
-    });
-    p.addEventListener('pointerleave', function () {
-      p.classList.remove('tilting');
-      p.style.setProperty('--rx', '0deg'); p.style.setProperty('--ry', '0deg');
-    });
-  });
+    function kick() { if (!running && auto && !paused && visible) { running = true; requestAnimationFrame(tick); } }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) { visible = en[0].isIntersecting; pos = row.scrollLeft; kick(); }, { threshold: 0.2 }).observe(row);
+    } else { visible = true; kick(); }
+  })();
 
   /* ---------- skills: bubbles you can push, drag and throw ---------- */
   (function () {
